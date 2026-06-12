@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NTS Business Card V4 Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <img id="brandLogo" class="brand-lockup" alt="NTS approved wordmark">
+    <div class="header-copy">
+      <h1>Business Card V4 Generator</h1>
+      <p>Offline contact card preview and vCard QR export</p>
+    </div>
+    <div id="statusText" class="status-pill">Ready</div>
+  </header>
+  <main class="tool-shell">
+    <section class="control-panel" aria-label="Generator controls">
+      <div class="section-title">Design</div>
+      <div class="design-grid">
+        <button class="design-card active" data-concept="a"><strong>Concept A</strong><span>Executive Dark</span></button>
+        <button class="design-card" data-concept="b"><strong>Concept B</strong><span>Precision Light</span></button>
+        <button class="design-card" data-concept="c"><strong>Concept C</strong><span>Dual Surface Signal</span></button>
+      </div>
+      <div class="section-title">Employee Details</div>
+      <div class="form-grid">
+        <div class="field full"><label for="fullName">Full Name *</label><input id="fullName" autocomplete="name"></div>
+        <div class="field full"><label for="jobTitle">Job Title *</label><input id="jobTitle"></div>
+        <div class="field"><label for="mobile">Mobile *</label><input id="mobile" autocomplete="tel"></div>
+        <div class="field"><label for="email">Email *</label><input id="email" autocomplete="email"></div>
+        <div class="field"><label for="website">Website</label><input id="website"></div>
+        <div class="field"><label for="location">Location</label><input id="location"></div>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="qrLabel" checked> QR label</label>
+        <label class="toggle"><input type="checkbox" id="guideToggle"> Safe guides</label>
+      </div>
+      <div class="section-title">Exports</div>
+      <div class="actions">
+        <button class="action" id="downloadFrontSvg">Front SVG</button>
+        <button class="action" id="downloadBackSvg">Back SVG</button>
+        <button class="action secondary" id="downloadFrontPng">Front PNG</button>
+        <button class="action secondary" id="downloadBackPng">Back PNG</button>
+        <button class="action" id="downloadVcf">vCard</button>
+        <button class="action secondary" id="printCards">Print / PDF</button>
+      </div>
+      <div class="warning-box"><ul id="warnings"></ul></div>
+    </section>
+    <section class="preview-panel" aria-label="Card preview">
+      <div class="preview-top">
+        <h2>Live Preview</h2>
+        <p>Visible fields: Full Name, Job Title, Mobile, Email, Website, Location</p>
+      </div>
+      <div class="card-stage">
+        <section class="card-shell"><h3>Front</h3><div id="frontPreview" class="card-preview"></div></section>
+        <section class="card-shell"><h3>Back + vCard QR</h3><div id="backPreview" class="card-preview"></div></section>
+      </div>
+      <section class="vcard-panel">
+        <pre id="vcardPreview" class="vcard-code"></pre>
+        <div class="note">The dark QR treatment uses a warm quiet-zone scan area inside an integrated dark panel. Final production still requires official vector logos and QR scan testing with final data.</div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
